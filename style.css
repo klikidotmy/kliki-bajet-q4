@@ -168,3 +168,10 @@ details p{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .btn.more{width:100%}
 .back{align-self:flex-start}
 
+/* Telefon kecil: jumlah belanja tak keluar dari kad */
+@media (max-width:350px){
+  .hero{gap:12px}
+  .hero-val{font-size:22px}
+  .ring-lg{width:96px;height:96px}
+  .ring-lg .ring-val{font-size:21px}
+}

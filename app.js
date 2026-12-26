@@ -78,9 +78,11 @@ async function mutate(payload, okMsg) {
 }
 
 /* ---------- helpers on snapshot ---------- */
+const Q4_YEAR = 2026;   // app ni untuk Q4 2026 sahaja
 function currentMonthNo() {
-  const m = new Date().getMonth() + 1;
-  return m < 10 ? 10 : m > 12 ? 12 : m;
+  const now = new Date();
+  const m = (now.getFullYear() - Q4_YEAR) * 12 + now.getMonth() + 1;   // Jan 2027 = 13, jadi kekal di Dis
+  return Math.max(10, Math.min(12, m));
 }
 function bulananRows(d, monthNo) {
   return d.bulanan.slice(1).filter((r) => num(r[0]) === monthNo);
@@ -88,7 +90,7 @@ function bulananRows(d, monthNo) {
 function currentWeek(d) {
   const rows = d.mingguan.slice(1, -1);
   const now = new Date(); now.setHours(0, 0, 0, 0);
-  return rows.find((r) => { const a = parseDMY(r[0]), b = parseDMY(r[1]); return a && b && now >= a && now <= b; }) || rows[0];
+  return rows.find((r) => { const a = parseDMY(r[0]), b = parseDMY(r[1]); return a && b && now >= a && now <= b; }) || null;
 }
 function statusPill(s) {
   if (s === 'Atas pace') return '<span class="pill good">Atas pace</span>';
@@ -113,8 +115,8 @@ const CH_COL = { 10: 1, 11: 3, 12: 5, q4: 7 };   // kolum rancang dalam jadual c
 
 // Bahagian Q4 yang dah berlalu ikut tarikh hari ini (1 Okt hingga 31 Dis).
 function q4Pace() {
-  const now = new Date(); const y = now.getFullYear();
-  const start = new Date(y, 9, 1), end = new Date(y, 11, 31, 23, 59, 59);
+  const now = new Date();
+  const start = new Date(Q4_YEAR, 9, 1), end = new Date(Q4_YEAR, 11, 31, 23, 59, 59);
   return Math.max(0, Math.min(1, (now - start) / (end - start)));
 }
 
